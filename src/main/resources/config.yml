@@ -18,7 +18,6 @@ backpack:
   unique-owner: true
   prevent-duplication: true
   prevent-item-loss: true
-
   lore:
     - "&8&m------------------------"
     - "&7Premium Wearable Backpack"
@@ -37,20 +36,20 @@ wearable:
   resource-pack:
     enabled: true
     required: false
+    url: "__RESOURCE_PACK_URL__"
+    sha1: "__RESOURCE_PACK_SHA1__"
+    prompt: "&5Download the Backpack Resource Pack?"
 
 gui:
   title: "&0&lBACKPACK &8| &5Storage"
   size: 54
-
   theme:
     primary: PURPLE_STAINED_GLASS_PANE
     secondary: CYAN_STAINED_GLASS_PANE
     background: BLACK_STAINED_GLASS_PANE
-
   decoration:
     enabled: false
     fill-empty-slots: false
-
   sounds:
     enabled: true
     open: BLOCK_CHEST_OPEN
