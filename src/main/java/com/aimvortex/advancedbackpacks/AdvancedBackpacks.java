@@ -10,23 +10,23 @@ public final class AdvancedBackpacks extends JavaPlugin {
     private BackpackManager backpackManager;
     private BackpackItem backpackItem;
     private BackpackVisuals backpackVisuals;
+    private BackpackEquipManager equipManager;
 
     @Override
     public void onEnable() {
         instance = this;
-
         saveDefaultConfig();
 
         backpackManager = new BackpackManager(this);
         backpackItem = new BackpackItem(this);
         backpackVisuals = new BackpackVisuals(this);
+        equipManager = new BackpackEquipManager(backpackVisuals);
 
         getServer().getPluginManager().registerEvents(
                 new BackpackListener(this), this
         );
 
         getLogger().info("AdvancedBackpacks enabled!");
-        getLogger().info("Storage and visual systems initialized!");
     }
 
     @Override
@@ -35,7 +35,9 @@ public final class AdvancedBackpacks extends JavaPlugin {
             backpackVisuals.removeAll();
         }
 
-        getLogger().info("AdvancedBackpacks disabled!");
+        if (equipManager != null) {
+            equipManager.clear();
+        }
     }
 
     public static AdvancedBackpacks getInstance() {
@@ -52,5 +54,9 @@ public final class AdvancedBackpacks extends JavaPlugin {
 
     public BackpackVisuals getBackpackVisuals() {
         return backpackVisuals;
+    }
+
+    public BackpackEquipManager getEquipManager() {
+        return equipManager;
     }
 }
