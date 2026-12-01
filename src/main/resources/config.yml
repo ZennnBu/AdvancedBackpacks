@@ -1,23 +1,18 @@
 
-# ==========================================
-#        ADVANCED BACKPACKS
-#              Premium Configuration
-# ==========================================
-
 general:
   language: en
   debug: false
-  auto-update: true
+  auto-update: false
 
 storage:
   size: 54
   autosave-interval: 60
   save-on-quit: true
   save-on-death: true
-  database: sqlite
+  database: yaml
 
 backpack:
-  name: "&5&lAIMVORTEX &8» &bBackpack"
+  name: "&5&lBackpack"
   material: CHEST
   custom-model-data: 10001
   unique-owner: true
@@ -36,7 +31,7 @@ backpack:
 
 wearable:
   enabled: true
-  model: aimvortex_backpack
+  model: backpack
   follow-player: true
   show-to-other-players: true
   resource-pack:
@@ -44,7 +39,7 @@ wearable:
     required: false
 
 gui:
-  title: "&0&lAIMVORTEX &8| &5Backpack"
+  title: "&0&lBACKPACK &8| &5Storage"
   size: 54
 
   theme:
@@ -53,7 +48,7 @@ gui:
     background: BLACK_STAINED_GLASS_PANE
 
   decoration:
-    enabled: true
+    enabled: false
     fill-empty-slots: false
 
   sounds:
@@ -70,8 +65,7 @@ security:
   prevent-creative-duplication: true
 
 messages:
-  prefix: "&5&lAIMVORTEX &8» "
-
+  prefix: "&5&lBackpack &8» "
   backpack-equipped: "&aBackpack equipped successfully!"
   backpack-unequipped: "&cBackpack unequipped!"
   backpack-opened: "&bBackpack opened."
@@ -84,3 +78,4 @@ admin:
   enabled: true
   command-permission: advancedbackpacks.admin
   logging: true
+  
