@@ -22,45 +22,54 @@ public class BackpackListener implements Listener {
     @EventHandler
     public void onBackpackUse(PlayerInteractEvent event) {
 
-        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
 
-        if (event.getAction() != Action.RIGHT_CLICK_AIR &&
-            event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getAction() != Action.RIGHT_CLICK_AIR
+                && event.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
 
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
 
-        if (!plugin.getBackpackItem().isBackpack(item)) return;
+        if (!plugin.getBackpackItem().isBackpack(item)) {
+            return;
+        }
 
         event.setCancelled(true);
 
         if (!plugin.getBackpackItem().isOwner(item, player)) {
-            player.sendMessage(ChatColor.RED +
-                    "This backpack doesn't belong to you!");
+            player.sendMessage(
+                    ChatColor.RED + "This backpack doesn't belong to you!"
+            );
             return;
         }
 
         if (plugin.getEquipManager().hasBackpack(player)) {
-            player.sendMessage(ChatColor.RED +
-                    "You already have a backpack equipped!");
+            player.sendMessage(
+                    ChatColor.RED + "You already have a backpack equipped!"
+            );
             return;
         }
 
         ItemStack equippedItem = item.clone();
         equippedItem.setAmount(1);
 
-        if (plugin.getEquipManager().equip(player, equippedItem)) {
+        plugin.getEquipManager().equip(player, equippedItem);
 
-            if (item.getAmount() > 1) {
-                item.setAmount(item.getAmount() - 1);
-            } else {
-                player.getInventory().setItemInMainHand(
-                        new ItemStack(Material.AIR)
-                );
-            }
-
-            player.sendMessage(ChatColor.LIGHT_PURPLE +
-                    "Backpack equipped successfully!");
+        if (item.getAmount() > 1) {
+            item.setAmount(item.getAmount() - 1);
+        } else {
+            player.getInventory().setItemInMainHand(
+                    new ItemStack(Material.AIR)
+            );
         }
+
+        player.sendMessage(
+                ChatColor.LIGHT_PURPLE
+                        + "Backpack equipped successfully!"
+        );
     }
 }
