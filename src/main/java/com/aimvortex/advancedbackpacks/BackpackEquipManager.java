@@ -14,13 +14,16 @@ import java.util.UUID;
 public class BackpackEquipManager {
 
     private final BackpackVisuals visuals;
+    private final AdvancedBackpacks plugin;
     private final Map<UUID, ItemStack> equipped = new HashMap<>();
     private final File folder;
 
     public BackpackEquipManager(BackpackVisuals visuals) {
         this.visuals = visuals;
+        this.plugin = AdvancedBackpacks.getInstance();
+
         this.folder = new File(
-                AdvancedBackpacks.getInstance().getDataFolder(),
+                plugin.getDataFolder(),
                 "equipped"
         );
 
@@ -29,28 +32,45 @@ public class BackpackEquipManager {
         }
     }
 
-    public void equip(Player player, ItemStack backpack) {
+    public boolean equip(Player player, ItemStack backpack) {
+        UUID uuid = player.getUniqueId();
+
         if (backpack == null || hasBackpack(player)) {
-            return;
+            return false;
+        }
+
+        if (!plugin.getBackpackItem().isBackpack(backpack)
+                || !plugin.getBackpackItem().isOwner(backpack, player)) {
+            return false;
         }
 
         ItemStack savedItem = backpack.clone();
-        equipped.put(player.getUniqueId(), savedItem);
-        save(player.getUniqueId(), savedItem);
 
+        if (!save(uuid, savedItem)) {
+            return false;
+        }
+
+        equipped.put(uuid, savedItem);
         visuals.equip(player);
+
+        return true;
     }
 
     public ItemStack unequip(Player player) {
         UUID uuid = player.getUniqueId();
-        ItemStack backpack = equipped.remove(uuid);
+        ItemStack backpack = equipped.get(uuid);
 
         if (backpack == null) {
             return null;
         }
 
-        deleteSaved(uuid);
+        if (!deleteSaved(uuid)) {
+            return null;
+        }
+
+        equipped.remove(uuid);
         visuals.unequip(player);
+
         return backpack.clone();
     }
 
@@ -66,18 +86,25 @@ public class BackpackEquipManager {
             return;
         }
 
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration data =
+                YamlConfiguration.loadConfiguration(file);
+
         ItemStack backpack = data.getItemStack("backpack");
 
-        if (backpack == null) {
+        if (backpack == null
+                || !plugin.getBackpackItem().isBackpack(backpack)
+                || !plugin.getBackpackItem().isOwner(backpack, player)) {
+            plugin.getLogger().warning(
+                    "Invalid equipped backpack data for " + player.getName()
+            );
             return;
         }
 
-        equipped.put(uuid, backpack);
+        equipped.put(uuid, backpack.clone());
         visuals.equip(player);
     }
 
-    private void save(UUID uuid, ItemStack backpack) {
+    private boolean save(UUID uuid, ItemStack backpack) {
         File file = getFile(uuid);
         YamlConfiguration data = new YamlConfiguration();
 
@@ -85,20 +112,28 @@ public class BackpackEquipManager {
 
         try {
             data.save(file);
+            return true;
         } catch (IOException exception) {
-            AdvancedBackpacks.getInstance().getLogger()
-                    .severe("Could not save equipped backpack for " + uuid);
+            plugin.getLogger().severe(
+                    "Could not save equipped backpack for " + uuid
+            );
             exception.printStackTrace();
+            return false;
         }
     }
 
-    private void deleteSaved(UUID uuid) {
+    private boolean deleteSaved(UUID uuid) {
         File file = getFile(uuid);
 
-        if (file.exists() && !file.delete()) {
-            AdvancedBackpacks.getInstance().getLogger()
-                    .warning("Could not delete equipped backpack data for " + uuid);
+        if (!file.exists() || file.delete()) {
+            return true;
         }
+
+        plugin.getLogger().warning(
+                "Could not delete equipped backpack data for " + uuid
+        );
+
+        return false;
     }
 
     private File getFile(UUID uuid) {
