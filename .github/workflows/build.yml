@@ -3,12 +3,14 @@ name: Build AdvancedBackpacks
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,13 +26,45 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Plugin
-        run: gradle clean build
-
       - name: Package Resource Pack
         run: |
           cd resource-pack
           zip -r ../AdvancedBackpacks-ResourcePack.zip .
+
+      - name: Generate Resource Pack URL and SHA1
+        run: |
+          PACK_SHA1=$(sha1sum AdvancedBackpacks-ResourcePack.zip | awk '{print $1}')
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          PACK_URL="https://${OWNER}.github.io/${REPO_NAME}/AdvancedBackpacks-ResourcePack.zip"
+
+          echo "RESOURCE_PACK_SHA1=$PACK_SHA1" >> "$GITHUB_ENV"
+          echo "RESOURCE_PACK_URL=$PACK_URL" >> "$GITHUB_ENV"
+
+      - name: Configure Plugin Resource Pack
+        run: |
+          sed -i "s|__RESOURCE_PACK_URL__|${RESOURCE_PACK_URL}|g" src/main/resources/config.yml
+          sed -i "s|__RESOURCE_PACK_SHA1__|${RESOURCE_PACK_SHA1}|g" src/main/resources/config.yml
+
+      - name: Build Plugin
+        run: gradle clean build
+
+      - name: Prepare Pages
+        run: |
+          mkdir -p public
+          cp AdvancedBackpacks-ResourcePack.zip public/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Upload Plugin and Resource Pack
         uses: actions/upload-artifact@v4
