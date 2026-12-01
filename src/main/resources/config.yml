@@ -1,0 +1,86 @@
+
+# ==========================================
+#        ADVANCED BACKPACKS
+#              Premium Configuration
+# ==========================================
+
+general:
+  language: en
+  debug: false
+  auto-update: true
+
+storage:
+  size: 54
+  autosave-interval: 60
+  save-on-quit: true
+  save-on-death: true
+  database: sqlite
+
+backpack:
+  name: "&5&lAIMVORTEX &8» &bBackpack"
+  material: CHEST
+  custom-model-data: 10001
+  unique-owner: true
+  prevent-duplication: true
+  prevent-item-loss: true
+
+  lore:
+    - "&8&m------------------------"
+    - "&7Premium Wearable Backpack"
+    - ""
+    - "&bStorage &8» &f54 Slots"
+    - "&bOwner &8» &f%owner%"
+    - ""
+    - "&d✦ &fRight-click to equip"
+    - "&8&m------------------------"
+
+wearable:
+  enabled: true
+  model: aimvortex_backpack
+  follow-player: true
+  show-to-other-players: true
+  resource-pack:
+    enabled: true
+    required: false
+
+gui:
+  title: "&0&lAIMVORTEX &8| &5Backpack"
+  size: 54
+
+  theme:
+    primary: PURPLE_STAINED_GLASS_PANE
+    secondary: CYAN_STAINED_GLASS_PANE
+    background: BLACK_STAINED_GLASS_PANE
+
+  decoration:
+    enabled: true
+    fill-empty-slots: false
+
+  sounds:
+    enabled: true
+    open: BLOCK_CHEST_OPEN
+    close: BLOCK_CHEST_CLOSE
+    equip: ITEM_ARMOR_EQUIP_GENERIC
+
+security:
+  owner-only: true
+  prevent-hopper-transfer: true
+  prevent-shulker-nesting: true
+  prevent-self-nesting: true
+  prevent-creative-duplication: true
+
+messages:
+  prefix: "&5&lAIMVORTEX &8» "
+
+  backpack-equipped: "&aBackpack equipped successfully!"
+  backpack-unequipped: "&cBackpack unequipped!"
+  backpack-opened: "&bBackpack opened."
+  no-permission: "&cYou don't have permission."
+  already-equipped: "&cYou already have a backpack equipped."
+  not-owner: "&cThis backpack doesn't belong to you."
+  saved: "&aBackpack data saved successfully."
+
+admin:
+  enabled: true
+  command-permission: advancedbackpacks.admin
+  logging: true
