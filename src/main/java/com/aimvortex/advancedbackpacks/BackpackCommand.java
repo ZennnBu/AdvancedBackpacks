@@ -42,15 +42,26 @@ public class BackpackCommand implements CommandExecutor {
                 return true;
             }
 
-            ItemStack item = plugin.getBackpackItem().create(target);
-            target.getInventory().addItem(item).values().forEach(
-                    leftover -> target.getWorld().dropItemNaturally(
-                            target.getLocation(), leftover
-                    )
-            );
+            if (plugin.getEquipManager().hasBackpack(target)
+                    || plugin.getBackpackItem().hasBackpackInInventory(target)
+                    || plugin.getBackpackItem().isBackpack(
+                            target.getInventory().getItemInOffHand())) {
+                sender.sendMessage(
+                        ChatColor.RED + target.getName()
+                                + " already has a backpack!"
+                );
+                return true;
+            }
 
-            sender.sendMessage(ChatColor.GREEN + "Backpack given to " + target.getName());
-            target.sendMessage(ChatColor.GREEN + "You received a backpack!");
+            ItemStack item = plugin.getBackpackItem().create(target);
+            target.getInventory().addItem(item);
+
+            sender.sendMessage(
+                    ChatColor.GREEN + "Backpack given to " + target.getName()
+            );
+            target.sendMessage(
+                    ChatColor.GREEN + "You received a backpack!"
+            );
             return true;
         }
 
@@ -79,7 +90,9 @@ public class BackpackCommand implements CommandExecutor {
             ItemStack backpack = plugin.getEquipManager().unequip(player);
 
             if (backpack == null) {
-                player.sendMessage(ChatColor.RED + "You don't have a backpack equipped!");
+                player.sendMessage(
+                        ChatColor.RED + "You don't have a backpack equipped!"
+                );
                 return true;
             }
 
@@ -94,11 +107,15 @@ public class BackpackCommand implements CommandExecutor {
         }
 
         if (!plugin.getEquipManager().hasBackpack(player)) {
-            player.sendMessage(ChatColor.RED + "You must equip your backpack first!");
+            player.sendMessage(
+                    ChatColor.RED + "You must equip your backpack first!"
+            );
             return true;
         }
 
-        Inventory inventory = plugin.getBackpackManager().createInventory(player);
+        Inventory inventory =
+                plugin.getBackpackManager().createInventory(player);
+
         player.openInventory(inventory);
         return true;
     }
