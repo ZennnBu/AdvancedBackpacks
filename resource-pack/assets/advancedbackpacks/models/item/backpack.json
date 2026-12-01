@@ -1,0 +1,18 @@
+
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "advancedbackpacks:item/backpack"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 90, 0],
+      "translation": [0, 2, 0],
+      "scale": [1, 1, 1]
+    },
+    "gui": {
+      "rotation": [30, 225, 0],
+      "scale": [0.8, 0.8, 0.8]
+    }
+  }
+}
