@@ -57,7 +57,12 @@ public class BackpackListener implements Listener {
         ItemStack equippedItem = item.clone();
         equippedItem.setAmount(1);
 
-        plugin.getEquipManager().equip(player, equippedItem);
+        if (!plugin.getEquipManager().equip(player, equippedItem)) {
+            player.sendMessage(
+                    ChatColor.RED + "Could not equip backpack. Try again!"
+            );
+            return;
+        }
 
         if (item.getAmount() > 1) {
             item.setAmount(item.getAmount() - 1);
