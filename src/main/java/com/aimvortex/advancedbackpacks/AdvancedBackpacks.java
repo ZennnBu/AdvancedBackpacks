@@ -34,6 +34,10 @@ public final class AdvancedBackpacks extends JavaPlugin {
                 new BackpackPlayerListener(this), this
         );
 
+        getServer().getPluginManager().registerEvents(
+                new BackpackDeathListener(this), this
+        );
+
         if (getCommand("backpack") != null) {
             getCommand("backpack").setExecutor(new BackpackCommand(this));
         }
