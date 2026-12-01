@@ -2,11 +2,12 @@
 package com.aimvortex.advancedbackpacks;
 
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.command.PluginCommand;
 
 public final class AdvancedBackpacks extends JavaPlugin {
 
     private static AdvancedBackpacks instance;
+    private BackpackManager backpackManager;
+    private BackpackItem backpackItem;
 
     @Override
     public void onEnable() {
@@ -14,8 +15,11 @@ public final class AdvancedBackpacks extends JavaPlugin {
 
         saveDefaultConfig();
 
+        backpackManager = new BackpackManager(this);
+        backpackItem = new BackpackItem(this);
+
         getLogger().info("AdvancedBackpacks enabled!");
-        getLogger().info("Wearable Backpack System loading...");
+        getLogger().info("Backpack storage initialized!");
     }
 
     @Override
@@ -25,5 +29,13 @@ public final class AdvancedBackpacks extends JavaPlugin {
 
     public static AdvancedBackpacks getInstance() {
         return instance;
+    }
+
+    public BackpackManager getBackpackManager() {
+        return backpackManager;
+    }
+
+    public BackpackItem getBackpackItem() {
+        return backpackItem;
     }
 }
