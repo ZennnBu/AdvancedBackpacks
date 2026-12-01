@@ -27,8 +27,16 @@ jobs:
       - name: Build Plugin
         run: gradle clean build
 
-      - name: Upload Plugin JAR
+      - name: Package Resource Pack
+        run: |
+          cd resource-pack
+          zip -r ../AdvancedBackpacks-ResourcePack.zip .
+
+      - name: Upload Plugin and Resource Pack
         uses: actions/upload-artifact@v4
         with:
-          name: AdvancedBackpacks
-          path: build/libs/*.jar
+          name: AdvancedBackpacks-Files
+          path: |
+            build/libs/*.jar
+            AdvancedBackpacks-ResourcePack.zip
+            
