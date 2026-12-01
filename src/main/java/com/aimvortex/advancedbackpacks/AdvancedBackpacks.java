@@ -25,21 +25,23 @@ public final class AdvancedBackpacks extends JavaPlugin {
         getServer().getPluginManager().registerEvents(
                 new BackpackListener(this), this
         );
-
         getServer().getPluginManager().registerEvents(
                 new BackpackStorageListener(this), this
         );
-
         getServer().getPluginManager().registerEvents(
                 new BackpackPlayerListener(this), this
         );
-
         getServer().getPluginManager().registerEvents(
                 new BackpackDeathListener(this), this
         );
+        getServer().getPluginManager().registerEvents(
+                new BackpackSecurityListener(this), this
+        );
 
         if (getCommand("backpack") != null) {
-            getCommand("backpack").setExecutor(new BackpackCommand(this));
+            getCommand("backpack").setExecutor(
+                    new BackpackCommand(this)
+            );
         }
 
         getLogger().info("AdvancedBackpacks enabled!");
