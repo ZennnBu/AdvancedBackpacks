@@ -54,6 +54,17 @@ public class BackpackCommand implements CommandExecutor {
             return true;
         }
 
+        if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
+            if (!sender.hasPermission("advancedbackpacks.admin")) {
+                sender.sendMessage(ChatColor.RED + "You don't have permission!");
+                return true;
+            }
+
+            plugin.reloadConfig();
+            sender.sendMessage(ChatColor.GREEN + "Backpack config reloaded!");
+            return true;
+        }
+
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Only players can use this command.");
             return true;
