@@ -1,0 +1,21 @@
+
+name: AdvancedBackpacks
+version: 1.0.0
+main: com.aimvortex.advancedbackpacks.AdvancedBackpacks
+api-version: '1.21'
+author: AimVortex
+description: Real Wearable 3D Backpack Plugin
+
+commands:
+  backpack:
+    description: Backpack management
+    usage: /backpack
+    aliases: [bag, bp]
+
+permissions:
+  advancedbackpacks.use:
+    description: Use your backpack
+    default: true
+  advancedbackpacks.admin:
+    description: Manage backpacks
+    default: op
