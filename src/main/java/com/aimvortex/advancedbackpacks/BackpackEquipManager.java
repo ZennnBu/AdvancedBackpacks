@@ -29,16 +29,17 @@ public class BackpackEquipManager {
         return true;
     }
 
-    public boolean unequip(Player player) {
+    public ItemStack unequip(Player player) {
         UUID uuid = player.getUniqueId();
 
-        if (!equipped.containsKey(uuid)) {
-            return false;
+        ItemStack backpack = equipped.remove(uuid);
+
+        if (backpack == null) {
+            return null;
         }
 
-        equipped.remove(uuid);
         visuals.unequip(player);
-        return true;
+        return backpack;
     }
 
     public boolean hasBackpack(Player player) {
