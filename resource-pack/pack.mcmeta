@@ -1,6 +1,8 @@
+
 {
   "pack": {
-    "pack_format": 75,
-    "description": "AdvancedBackpacks Resource Pack"
+    "description": "AdvancedBackpacks Resource Pack",
+    "min_format": 75,
+    "max_format": 75
   }
 }
