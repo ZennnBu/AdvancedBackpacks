@@ -18,8 +18,11 @@ public final class AdvancedBackpacks extends JavaPlugin {
         backpackManager = new BackpackManager(this);
         backpackItem = new BackpackItem(this);
 
+        getServer().getPluginManager().registerEvents(
+                new BackpackListener(this), this
+        );
+
         getLogger().info("AdvancedBackpacks enabled!");
-        getLogger().info("Backpack storage initialized!");
     }
 
     @Override
