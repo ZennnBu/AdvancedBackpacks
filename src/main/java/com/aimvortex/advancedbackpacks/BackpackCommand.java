@@ -24,6 +24,36 @@ public class BackpackCommand implements CommandExecutor {
             String label,
             String[] args
     ) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("give")) {
+            if (!sender.hasPermission("advancedbackpacks.admin")) {
+                sender.sendMessage(ChatColor.RED + "You don't have permission!");
+                return true;
+            }
+
+            if (args.length < 2) {
+                sender.sendMessage(ChatColor.YELLOW + "Usage: /backpack give <player>");
+                return true;
+            }
+
+            Player target = plugin.getServer().getPlayerExact(args[1]);
+
+            if (target == null) {
+                sender.sendMessage(ChatColor.RED + "Player is not online!");
+                return true;
+            }
+
+            ItemStack item = plugin.getBackpackItem().create(target);
+            target.getInventory().addItem(item).values().forEach(
+                    leftover -> target.getWorld().dropItemNaturally(
+                            target.getLocation(), leftover
+                    )
+            );
+
+            sender.sendMessage(ChatColor.GREEN + "Backpack given to " + target.getName());
+            target.sendMessage(ChatColor.GREEN + "You received a backpack!");
+            return true;
+        }
+
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Only players can use this command.");
             return true;
@@ -42,8 +72,11 @@ public class BackpackCommand implements CommandExecutor {
                 return true;
             }
 
-            player.getInventory().addItem(backpack).values()
-                    .forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
+            player.getInventory().addItem(backpack).values().forEach(
+                    item -> player.getWorld().dropItemNaturally(
+                            player.getLocation(), item
+                    )
+            );
 
             player.sendMessage(ChatColor.GREEN + "Backpack unequipped!");
             return true;
