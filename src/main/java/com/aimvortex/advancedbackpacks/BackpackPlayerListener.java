@@ -21,7 +21,11 @@ public class BackpackPlayerListener implements Listener {
 
         plugin.getServer().getScheduler().runTaskLater(
                 plugin,
-                () -> plugin.getEquipManager().load(player),
+                () -> {
+                    if (player.isOnline()) {
+                        plugin.getEquipManager().load(player);
+                    }
+                },
                 20L
         );
     }
