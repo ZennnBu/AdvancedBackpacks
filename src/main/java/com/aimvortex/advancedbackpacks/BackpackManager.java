@@ -3,32 +3,35 @@ package com.aimvortex.advancedbackpacks;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BackpackManager {
 
     private final AdvancedBackpacks plugin;
-    private final Map<UUID, ItemStack[]> backpacks = new HashMap<>();
+    private final File dataFolder;
 
     public BackpackManager(AdvancedBackpacks plugin) {
         this.plugin = plugin;
+
+        dataFolder = new File(
+                plugin.getDataFolder(),
+                "backpacks"
+        );
+
+        if (!dataFolder.exists()) {
+            dataFolder.mkdirs();
+        }
     }
 
     public Inventory createInventory(Player player) {
-        UUID uuid = player.getUniqueId();
-
-        ItemStack[] contents = backpacks.computeIfAbsent(
-                uuid,
-                key -> new ItemStack[54]
-        );
-
         Inventory inventory = Bukkit.createInventory(
                 player,
                 54,
@@ -36,29 +39,66 @@ public class BackpackManager {
                 ChatColor.BOLD + "BACKPACK"
         );
 
-        inventory.setContents(contents.clone());
+        File file = getPlayerFile(player);
+        if (!file.exists()) return inventory;
+
+        YamlConfiguration config =
+                YamlConfiguration.loadConfiguration(file);
+
+        List<?> contents = config.getList("contents");
+
+        if (contents == null) return inventory;
+
+        for (int i = 0; i < Math.min(contents.size(), 54); i++) {
+            Object object = contents.get(i);
+
+            if (object instanceof ItemStack item) {
+                inventory.setItem(i, item);
+            }
+        }
+
         return inventory;
     }
 
     public void saveInventory(Player player, Inventory inventory) {
-        if (inventory.getSize() != 54) {
-            return;
+        if (inventory.getSize() != 54) return;
+
+        File file = getPlayerFile(player);
+        YamlConfiguration config =
+                new YamlConfiguration();
+
+        List<ItemStack> contents = new ArrayList<>();
+
+        for (ItemStack item : inventory.getContents()) {
+            contents.add(item);
         }
 
-        backpacks.put(
-                player.getUniqueId(),
-                inventory.getContents().clone()
-        );
+        config.set("contents", contents);
+
+        try {
+            config.save(file);
+        } catch (IOException exception) {
+            plugin.getLogger().severe(
+                    "Could not save backpack for " +
+                    player.getName()
+            );
+
+            exception.printStackTrace();
+        }
     }
 
-    public void removePlayer(UUID uuid) {
-        backpacks.remove(uuid);
+    private File getPlayerFile(Player player) {
+        return new File(
+                dataFolder,
+                player.getUniqueId() + ".yml"
+        );
     }
 
     public void clearBackpack(Player player) {
-        backpacks.put(
-                player.getUniqueId(),
-                new ItemStack[54]
-        );
+        File file = getPlayerFile(player);
+
+        if (file.exists()) {
+            file.delete();
+        }
     }
 }
