@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 
 public class BackpackDeathListener implements Listener {
 
@@ -18,12 +19,21 @@ public class BackpackDeathListener implements Listener {
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
 
-        if (!plugin.getEquipManager().hasBackpack(player)) {
-            return;
+        if (plugin.getEquipManager().hasBackpack(player)) {
+            plugin.getBackpackVisuals().unequip(player);
         }
+    }
 
-        // The equipped backpack is stored separately,
-        // so it is not part of the player's death drops.
-        plugin.getBackpackVisuals().unequip(player);
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Player player = event.getPlayer();
+
+        if (plugin.getEquipManager().hasBackpack(player)) {
+            plugin.getServer().getScheduler().runTaskLater(
+                    plugin,
+                    () -> plugin.getBackpackVisuals().equip(player),
+                    2L
+            );
+        }
     }
 }
