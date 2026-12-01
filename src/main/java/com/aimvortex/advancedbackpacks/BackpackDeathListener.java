@@ -28,12 +28,15 @@ public class BackpackDeathListener implements Listener {
     public void onRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
 
-        if (plugin.getEquipManager().hasBackpack(player)) {
-            plugin.getServer().getScheduler().runTaskLater(
-                    plugin,
-                    () -> plugin.getBackpackVisuals().equip(player),
-                    2L
-            );
-        }
+        plugin.getServer().getScheduler().runTaskLater(
+                plugin,
+                () -> {
+                    if (player.isOnline()
+                            && plugin.getEquipManager().hasBackpack(player)) {
+                        plugin.getBackpackVisuals().equip(player);
+                    }
+                },
+                2L
+        );
     }
 }
