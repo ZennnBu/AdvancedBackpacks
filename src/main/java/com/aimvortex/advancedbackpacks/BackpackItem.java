@@ -10,7 +10,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Arrays;
-import java.util.UUID;
 
 public class BackpackItem {
 
@@ -33,24 +32,28 @@ public class BackpackItem {
         }
 
         meta.setDisplayName(
-                ChatColor.DARK_PURPLE + "" + ChatColor.BOLD +
-                "Premium Backpack"
+                ChatColor.DARK_PURPLE + "" + ChatColor.BOLD
+                        + "Premium Backpack"
         );
 
         meta.setLore(Arrays.asList(
                 ChatColor.DARK_GRAY + "━━━━━━━━━━━━━━━━",
                 ChatColor.GRAY + "Wearable Storage",
                 "",
-                ChatColor.AQUA + "Storage: " +
-                        ChatColor.WHITE + "54 Slots",
-                ChatColor.AQUA + "Owner: " +
-                        ChatColor.WHITE + owner.getName(),
+                ChatColor.AQUA + "Storage: "
+                        + ChatColor.WHITE + "54 Slots",
+                ChatColor.AQUA + "Owner: "
+                        + ChatColor.WHITE + owner.getName(),
                 "",
                 ChatColor.LIGHT_PURPLE + "Right-click to equip",
                 ChatColor.DARK_GRAY + "━━━━━━━━━━━━━━━━"
         ));
 
-        meta.setCustomModelData(10001);
+        meta.setCustomModelData(
+                plugin.getConfig().getInt(
+                        "backpack.custom-model-data", 10001
+                )
+        );
 
         meta.getPersistentDataContainer().set(
                 backpackKey,
@@ -87,7 +90,17 @@ public class BackpackItem {
                 .getPersistentDataContainer()
                 .get(ownerKey, PersistentDataType.STRING);
 
-        return owner != null &&
-                owner.equals(player.getUniqueId().toString());
+        return owner != null
+                && owner.equals(player.getUniqueId().toString());
+    }
+
+    public boolean hasBackpackInInventory(Player player) {
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (isBackpack(item) && isOwner(item, player)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
